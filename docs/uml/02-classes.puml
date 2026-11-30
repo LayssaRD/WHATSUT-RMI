@@ -1,0 +1,65 @@
+@startuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+package common {
+  interface ChatServer <<Remote>> {
+    register(nome, senha)
+    login(nome, senha, ChatClient): Login
+    logout(token)
+    listUsers(token)
+    sendPrivate(token, userId, texto)
+    sendFile(token, userId, nome, bytes)
+    listGroups(token)
+    createGroup(token, nome, transferOnLeave)
+    requestJoin(token, groupId)
+    answerJoin(token, pedidoId, aprova)
+    sendGroup(token, groupId, texto)
+    leaveGroup(token, groupId)
+    kickFromGroup(token, groupId, userId)
+    requestBan(token, userId, motivo)
+  }
+  interface ChatClient <<Remote, callback>> {
+    onMessage(Message)
+    onUserStatus(User)
+    onGroupsChanged()
+    onJoinRequest(JoinRequest)
+    onNotice(texto)
+    onFile(de, nome, bytes)
+    onBanned(motivo)
+    onServerStop()
+    ping(): boolean
+  }
+  class Models <<records Serializable>> {
+    User, Group, Message, JoinRequest, Login, Role
+  }
+  class Tls
+}
+package server {
+  class ChatServerImpl
+  class Database
+  class RmiServer
+  class ServerApp <<JavaFX>>
+  class "Session(token, userId, callback)" as Session
+}
+package client {
+  class ChatCallback
+  class MainView <<JavaFX>>
+  class LoginView <<JavaFX>>
+  class ClientApp <<JavaFX>>
+}
+ChatServerImpl .up.|> ChatServer
+ChatCallback .up.|> ChatClient
+ChatServerImpl --> Database : SQLite
+ChatServerImpl o-- "0..*" Session
+Session --> ChatClient : chama (callback)
+RmiServer --> ChatServerImpl : exporta
+ServerApp --> RmiServer
+ServerApp ..> ChatServerImpl : painel
+ClientApp --> LoginView
+ClientApp --> MainView
+LoginView ..> ChatServer : login
+MainView ..> ChatServer : chamadas RMI
+MainView <-- ChatCallback : Platform.runLater
+RmiServer ..> Tls
+LoginView ..> Tls
+@enduml

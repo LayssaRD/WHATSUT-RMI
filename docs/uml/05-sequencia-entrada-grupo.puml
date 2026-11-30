@@ -1,0 +1,15 @@
+@startuml
+skinparam shadowing false
+actor Bia
+actor "Ana (admin)" as Ana
+participant ChatServerImpl as S
+database SQLite
+Bia -> S : requestJoin(token, grupo)
+S -> SQLite : grava pedido (PENDING)
+S ->> Ana : onJoinRequest(pedido)  (CALLBACK)
+Ana -> S : answerJoin(token, pedido, true/false)
+S -> SQLite : resolve pedido e cria membro se aprovado
+S ->> Bia : onNotice("aprovado/recusado")
+S ->> Bia : onGroupsChanged()
+Bia -> S : sendGroup / groupHistory (agora liberados)
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+skinparam shadowing false
+actor Ana
+participant ChatServerImpl as S
+participant "ChatCallback (Bia)" as CB
+actor Bia
+Ana -> S : sendFile(token, bia, nome, bytes)
+S -> S : valida tamanho, destinatário online, limpa nome
+alt Bia offline
+  S --> Ana : ChatException
+else online
+  S -> CB : onFile(de, nome, bytes)  (CALLBACK síncrono)
+  CB -> Bia : "Salvar arquivo?"
+  S --> Ana : ok
+end
+@enduml

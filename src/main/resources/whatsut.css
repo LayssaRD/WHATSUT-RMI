@@ -1,0 +1,109 @@
+/* WhatsUT - tema "central telefônica": ameixa escura + âmbar */
+.root {
+    -bg: #17131F; -deep: #110E18; -surface: #211B2D; -raised: #2B2439; -line: #3A3249;
+    -text: #EDE8F5; -muted: #A39BB6; -amber: #FFB020; -rose: #F0506E; -mint: #5FD6A5;
+    -fx-base: #211B2D;
+    -fx-background: #17131F;
+    -fx-font-family: "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: -text;
+    -fx-background-color: -bg;
+}
+.label { -fx-text-fill: -text; }
+.muted { -fx-text-fill: -muted; }
+.title { -fx-font-size: 22px; -fx-font-weight: bold; }
+.subtitle { -fx-font-size: 15px; -fx-font-weight: bold; }
+.small { -fx-font-size: 11.5px; }
+.error { -fx-text-fill: -rose; }
+
+.header { -fx-background-color: -deep; -fx-border-color: -line; -fx-border-width: 0 0 1 0; -fx-padding: 12 18; }
+.side { -fx-background-color: -deep; -fx-border-color: -line; -fx-border-width: 0 1 0 0; }
+.panel { -fx-background-color: -surface; }
+
+/* campos */
+.text-field, .password-field, .text-area, .spinner .text-field {
+    -fx-background-color: -deep; -fx-border-color: -line; -fx-border-radius: 8; -fx-background-radius: 8;
+    -fx-text-fill: -text; -fx-prompt-text-fill: #6d6580; -fx-padding: 7 10;
+    -fx-highlight-fill: -amber; -fx-highlight-text-fill: #17131F;
+}
+.text-field:focused, .password-field:focused, .text-area:focused { -fx-border-color: -amber; }
+.text-area .content { -fx-background-color: -deep; -fx-background-radius: 8; }
+.check-box { -fx-text-fill: -text; }
+.check-box .box { -fx-background-color: -deep; -fx-border-color: -line; -fx-background-radius: 5; -fx-border-radius: 5; }
+.check-box:selected .box { -fx-background-color: -amber; -fx-border-color: -amber; }
+.check-box:selected .mark { -fx-background-color: #17131F; }
+
+/* botões */
+.button {
+    -fx-background-color: -raised; -fx-text-fill: -text; -fx-background-radius: 8;
+    -fx-padding: 7 14; -fx-cursor: hand;
+}
+.button:hover { -fx-background-color: #372E49; }
+.button:disabled { -fx-opacity: 0.45; }
+.button.primary { -fx-background-color: -amber; -fx-text-fill: #17131F; -fx-font-weight: bold; }
+.button.primary:hover { -fx-background-color: #FFC04D; }
+.button.danger { -fx-background-color: transparent; -fx-text-fill: -rose; -fx-border-color: -rose; -fx-border-radius: 8; }
+.button.danger:hover { -fx-background-color: rgba(240,80,110,0.15); }
+.button.flat { -fx-background-color: transparent; -fx-text-fill: -muted; }
+.button.flat:hover { -fx-text-fill: -text; -fx-background-color: -raised; }
+
+/* abas */
+.tab-pane > .tab-header-area > .tab-header-background { -fx-background-color: -deep; }
+.tab-pane > .tab-header-area { -fx-padding: 0 0 0 12; }
+.tab { -fx-background-color: transparent; -fx-padding: 6 14; }
+.tab .tab-label { -fx-text-fill: -muted; -fx-font-size: 13px; }
+.tab:selected { -fx-border-color: transparent transparent -amber transparent; -fx-border-width: 0 0 2 0; }
+.tab:selected .tab-label { -fx-text-fill: -text; -fx-font-weight: bold; }
+.tab-pane > .tab-content-area { -fx-background-color: -bg; }
+
+/* tabelas */
+.table-view { -fx-background-color: -surface; -fx-border-color: -line; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 0; }
+.table-view .column-header-background { -fx-background-color: -deep; -fx-background-radius: 8 8 0 0; }
+.table-view .column-header, .table-view .filler { -fx-background-color: -deep; -fx-border-color: -line; -fx-border-width: 0 0 1 0; -fx-size: 34; }
+.table-view .column-header .label { -fx-text-fill: -muted; -fx-font-weight: normal; -fx-alignment: center-left; -fx-padding: 0 0 0 8; }
+.table-row-cell { -fx-background-color: -surface; -fx-border-color: transparent transparent -line transparent; -fx-cell-size: 38; }
+.table-row-cell:selected { -fx-background-color: #3A2F4F; }
+.table-cell { -fx-text-fill: -text; -fx-padding: 0 8; -fx-alignment: center-left; }
+.table-row-cell:selected .table-cell { -fx-text-fill: -text; }
+.table-view .placeholder .label { -fx-text-fill: -muted; }
+
+/* listas */
+.list-view { -fx-background-color: transparent; -fx-padding: 0; }
+.list-cell { -fx-background-color: transparent; -fx-text-fill: -text; -fx-padding: 8 14; }
+.list-cell:hover { -fx-background-color: -raised; }
+.list-cell:selected { -fx-background-color: #3A2F4F; }
+.list-view .placeholder .label { -fx-text-fill: -muted; }
+
+/* rolagem */
+.scroll-pane { -fx-background-color: transparent; -fx-padding: 0; }
+.scroll-pane > .viewport { -fx-background-color: transparent; }
+.scroll-bar { -fx-background-color: transparent; }
+.scroll-bar .thumb { -fx-background-color: -line; -fx-background-radius: 6; }
+.scroll-bar .track, .scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-background-color: transparent; -fx-padding: 0; }
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-padding: 0; -fx-shape: ""; }
+.scroll-bar:vertical { -fx-pref-width: 9; }
+.scroll-bar:horizontal { -fx-pref-height: 9; }
+
+/* log */
+.log { -fx-font-family: "Consolas", "DejaVu Sans Mono", monospace; -fx-font-size: 12px; -fx-text-fill: -muted; }
+
+/* bolhas de chat */
+.bubble { -fx-background-color: -raised; -fx-background-radius: 4 14 14 14; -fx-padding: 8 12; }
+.bubble.mine { -fx-background-color: #4A3A12; -fx-background-radius: 14 4 14 14; }
+.bubble .who { -fx-text-fill: -amber; -fx-font-size: 11.5px; -fx-font-weight: bold; }
+.bubble.mine .who { -fx-text-fill: #FFD27A; }
+.notice { -fx-text-fill: -muted; -fx-font-size: 11.5px; -fx-font-style: italic; }
+.banner { -fx-background-color: #3A2A12; -fx-padding: 8 14; }
+.banner .label { -fx-text-fill: #FFD27A; }
+
+/* menus / dialogos */
+.context-menu, .menu-item { -fx-background-color: -raised; }
+.menu-item .label { -fx-text-fill: -text; }
+.menu-item:focused { -fx-background-color: #3A2F4F; }
+.dialog-pane { -fx-background-color: -surface; }
+.dialog-pane > .content.label { -fx-text-fill: -text; }
+.dialog-pane > .button-bar > .container { -fx-background-color: -surface; }
+.dialog-pane .header-panel { -fx-background-color: -deep; }
+.dialog-pane .header-panel .label { -fx-text-fill: -text; }
+.tooltip { -fx-background-color: -raised; -fx-text-fill: -text; }
+.separator .line { -fx-border-color: -line; }

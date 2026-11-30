@@ -1,0 +1,20 @@
+@startuml
+skinparam shadowing false
+|Usuário|
+start
+:Pede banimento de outro usuário (motivo);
+|Servidor|
+:Registra pedido pendente\ne mostra no painel;
+|Admin do servidor|
+if (Decisão?) then (aprovar)
+  |Servidor|
+  :Marca usuário como banido;
+  :Remove dos grupos (aplica regra do admin);
+  :Envia onBanned e encerra a sessão;
+  :Login futuro é recusado;
+else (rejeitar)
+  |Servidor|
+  :Fecha o pedido;
+endif
+stop
+@enduml

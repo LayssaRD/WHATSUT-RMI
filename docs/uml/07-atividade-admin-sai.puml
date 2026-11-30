@@ -1,0 +1,18 @@
+@startuml
+skinparam shadowing false
+start
+:Usuário pede para sair do grupo;
+if (É o administrador?) then (não)
+  :Remove o membro;
+else (sim)
+  if (Regra do grupo = passar administração\ne existe outro membro?) then (sim)
+    :Membro mais antigo vira administrador;
+    :Avisa os membros (onNotice);
+  else (não)
+    :Elimina o grupo e as mensagens;
+    :Avisa os membros (onNotice);
+  endif
+endif
+:onGroupsChanged para todos;
+stop
+@enduml

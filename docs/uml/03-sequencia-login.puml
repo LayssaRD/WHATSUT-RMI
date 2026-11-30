@@ -1,0 +1,23 @@
+@startuml
+skinparam shadowing false
+actor Usuário
+participant LoginView
+participant ChatCallback
+participant ChatServerImpl as S
+database SQLite
+Usuário -> LoginView : usuário + senha
+LoginView -> LoginView : lookup no registry (TLS)
+LoginView -> ChatCallback : export()
+LoginView -> S : login(nome, senha, callback)
+S -> SQLite : busca usuário
+S -> S : BCrypt.checkpw(senha, hash)
+alt inválido
+  S --> LoginView : ChatException "inválidos"
+else banido
+  S --> LoginView : ChatException "banida"
+else ok
+  S -> S : cria Session + token aleatório
+  S -> ChatCallback : onUserStatus(online) para os outros
+  S --> LoginView : Login(token, user)
+end
+@enduml

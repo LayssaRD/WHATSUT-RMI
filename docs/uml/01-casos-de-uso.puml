@@ -1,0 +1,34 @@
+@startuml
+left to right direction
+skinparam shadowing false
+actor Usuário as U
+actor "Admin do grupo" as GA
+actor "Admin do servidor" as SA
+GA --|> U
+rectangle WhatsUT {
+  usecase "Cadastrar e entrar\n(senha com hash BCrypt)" as UC1
+  usecase "Ver usuários online" as UC2
+  usecase "Conversar em privado" as UC3
+  usecase "Enviar arquivo" as UC4
+  usecase "Ver grupos / pedir entrada" as UC5
+  usecase "Conversar em grupo" as UC6
+  usecase "Pedir banimento de usuário" as UC7
+  usecase "Aprovar ou recusar entrada" as UC8
+  usecase "Expulsar do grupo" as UC9
+  usecase "Criar grupo (regra ao sair)" as UC10
+  usecase "Decidir banimentos / banir" as UC11
+  usecase "Configurar e ligar servidor" as UC12
+}
+U --> UC1
+U --> UC2
+U --> UC3
+U --> UC5
+U --> UC6
+U --> UC7
+U --> UC10
+UC3 ..> UC4 : <<extend>>
+GA --> UC8
+GA --> UC9
+SA --> UC11
+SA --> UC12
+@enduml

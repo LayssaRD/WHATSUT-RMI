@@ -1,0 +1,19 @@
+@startuml
+skinparam shadowing false
+node "Máquina do servidor" {
+  [ServerApp (painel)] as P
+  [RmiServer] as R
+  [ChatServerImpl] as I
+  database "whatsut.db" as DB
+  P --> R
+  R --> I
+  I --> DB
+}
+node "Máquina do cliente" {
+  [ClientApp / MainView] as C
+  [ChatCallback] as CB
+  C -down- CB
+}
+C --> I : 1: chamadas RMI (TLS)
+I --> CB : 2: callbacks (TLS)
+@enduml

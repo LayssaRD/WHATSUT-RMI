@@ -1,0 +1,16 @@
+@startuml
+skinparam shadowing false
+actor Ana
+participant "MainView (Ana)" as MA
+participant ChatServerImpl as S
+database SQLite
+participant "ChatCallback (Bia)" as CB
+participant "MainView (Bia)" as MB
+Ana -> MA : digita e envia
+MA -> S : sendPrivate(token, bia, texto)
+S -> SQLite : grava mensagem
+S --> MA : Message
+S ->> CB : onMessage(msg)  (CALLBACK)
+CB -> MB : Platform.runLater(incoming)
+MB -> MB : mostra bolha / contador de não lidas
+@enduml
